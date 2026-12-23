@@ -150,18 +150,44 @@ export function ARWallModal({
   const handleLaunchAR = async () => {
     setArHint(null)
     const mv = modelViewerRef.current
-    if (!mv) return
+    const ua = navigator.userAgent || ''
+    const isAndroid = /Android/i.test(ua)
+    const isIOS = /iPhone|iPad|iPod/i.test(ua)
 
-    if (typeof mv.activateAR === 'function' && mv.canActivateAR) {
+    // 1. Try model-viewer's native AR launcher directly (don't gate solely on canActivateAR)
+    if (mv && typeof mv.activateAR === 'function' && mv.canActivateAR) {
       try {
         await mv.activateAR()
+        return
       } catch {
-        setArHint('Could not start AR on this device. Try the Wall photo tab instead.')
+        // fall through to platform-native launcher
       }
+    }
+
+    // 2. Android direct Google Scene Viewer intent (works with real public HTTPS GLB URL)
+    if (isAndroid) {
+      const encodedFile = encodeURIComponent(staticGlbUrl)
+      const encodedTitle = encodeURIComponent(`${artwork.title} — ${currentSize.label}`)
+      const fallbackUrl = encodeURIComponent(window.location.href)
+      const sceneViewerUrl = `intent://arvr.google.com/scene-viewer/1.0?file=${encodedFile}&mode=ar_only&title=${encodedTitle}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${fallbackUrl};end;`
+      window.location.href = sceneViewerUrl
       return
     }
 
-    // Fallback hint for desktop or non-ARCore browsers
+    // 3. iOS direct AR Quick Look anchor fallback
+    if (isIOS && arAssets?.usdzUrl) {
+      const a = document.createElement('a')
+      a.setAttribute('rel', 'ar')
+      a.setAttribute('href', arAssets.usdzUrl)
+      const img = document.createElement('img')
+      a.appendChild(img)
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      return
+    }
+
+    // 4. Desktop / non-AR fallback
     setArHint(
       'Wall-locked AR opens on iPhone Safari or ARCore Android over HTTPS. Use Wall photo on this device.',
     )
