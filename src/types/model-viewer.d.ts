@@ -41,6 +41,7 @@ declare module 'react' {
           'min-camera-orbit'?: string
           'max-camera-orbit'?: string
           'interaction-prompt'?: 'auto' | 'none'
+          bounds?: 'tight' | 'legacy'
           loading?: 'auto' | 'lazy' | 'eager'
           ref?: RefObject<ModelViewerElement | null>
         },

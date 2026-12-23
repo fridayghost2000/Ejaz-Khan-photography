@@ -168,9 +168,11 @@ export function ARWallModal({
     if (isAndroid) {
       const encodedFile = encodeURIComponent(staticGlbUrl)
       const encodedTitle = encodeURIComponent(`${artwork.title} — ${currentSize.label}`)
-      const fallbackUrl = encodeURIComponent(window.location.href)
-      const sceneViewerUrl = `intent://arvr.google.com/scene-viewer/1.0?file=${encodedFile}&mode=ar_only&title=${encodedTitle}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${fallbackUrl};end;`
+      const sceneViewerUrl = `intent://arvr.google.com/scene-viewer/1.0?file=${encodedFile}&mode=ar_preferred&enable_vertical_placement=true&title=${encodedTitle}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;`
       window.location.href = sceneViewerUrl
+      setArHint(
+        'If AR did not open, ensure Google Play Services for AR is installed on your phone, or use the Wall photo tab.',
+      )
       return
     }
 
@@ -474,7 +476,8 @@ export function ARWallModal({
                 shadow-softness="0.8"
                 exposure="1.05"
                 interaction-prompt="none"
-                camera-orbit="16deg 82deg 2.2m"
+                camera-orbit="8deg 86deg auto"
+                bounds="tight"
                 style={{ width: '100%', height: '100%', backgroundColor: '#1d1a17' }}
               />
             )}
