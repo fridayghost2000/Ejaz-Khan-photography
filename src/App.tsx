@@ -3,6 +3,7 @@ import { ARTWORKS, type Artwork, type CollectionId } from './data/catalog'
 import { AppShell } from './components/AppShell'
 import { BottomDock, type TabId } from './components/BottomDock'
 import { AccessModal } from './components/AccessModal'
+import { ARWallModal, type FrameStyle } from './components/ARWallModal'
 import { HomeScreen } from './screens/HomeScreen'
 import { GalleryScreen } from './screens/GalleryScreen'
 import { PreviewScreen } from './screens/PreviewScreen'
@@ -25,6 +26,11 @@ export function App() {
   const [previewArtwork, setPreviewArtwork] = useState<Artwork>(ARTWORKS[0])
   const [subView, setSubView] = useState<SubView>({ type: 'none' })
   const [accessModalOpen, setAccessModalOpen] = useState(false)
+  const [arState, setArState] = useState<{
+    artwork: Artwork
+    sizeIndex: number
+    frameStyle: FrameStyle
+  } | null>(null)
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
@@ -101,6 +107,18 @@ export function App() {
     scrollToTop()
   }
 
+  const handleOpenAR = (
+    artwork: Artwork,
+    sizeIndex: number,
+    materialId: 'metallic' | 'plexiglass',
+  ) => {
+    setArState({
+      artwork,
+      sizeIndex,
+      frameStyle: materialId === 'plexiglass' ? 'plexiglass' : 'mat',
+    })
+  }
+
   const renderContent = () => {
     if (subView.type === 'artwork') {
       return (
@@ -114,6 +132,7 @@ export function App() {
           }}
           onToggleSave={() => handleToggleSave(subView.artwork.id)}
           onOpenPreview={handleOpenPreview}
+          onOpenAR={handleOpenAR}
           onOpenAccess={() => setAccessModalOpen(true)}
         />
       )
@@ -161,6 +180,7 @@ export function App() {
             selectedArtwork={previewArtwork}
             onSelectArtwork={setPreviewArtwork}
             onOpenSchedule={handleOpenSchedule}
+            onOpenAR={handleOpenAR}
             hasAccess={hasAccess}
             onOpenAccess={() => setAccessModalOpen(true)}
           />
@@ -191,14 +211,24 @@ export function App() {
         />
       }
       overlay={
-        accessModalOpen ? (
-          <AccessModal
-            hasAccess={hasAccess}
-            onClose={() => setAccessModalOpen(false)}
-            onUnlock={() => setHasAccess(true)}
-            onLock={() => setHasAccess(false)}
-          />
-        ) : null
+        <>
+          {accessModalOpen && (
+            <AccessModal
+              hasAccess={hasAccess}
+              onClose={() => setAccessModalOpen(false)}
+              onUnlock={() => setHasAccess(true)}
+              onLock={() => setHasAccess(false)}
+            />
+          )}
+          {arState && (
+            <ARWallModal
+              artwork={arState.artwork}
+              initialSizeIndex={arState.sizeIndex}
+              initialFrameStyle={arState.frameStyle}
+              onClose={() => setArState(null)}
+            />
+          )}
+        </>
       }
     >
       {renderContent()}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Calendar, Check, Frame, ArrowUpRight, Send } from 'lucide-react'
+import { Camera, Calendar, Check, Frame, ArrowUpRight, Send } from 'lucide-react'
 import {
   ARTWORKS,
   PRINT_MATERIALS,
@@ -13,6 +13,7 @@ interface PreviewScreenProps {
   selectedArtwork: Artwork
   onSelectArtwork: (art: Artwork) => void
   onOpenSchedule: () => void
+  onOpenAR: (artwork: Artwork, sizeIndex: number, materialId: 'metallic' | 'plexiglass') => void
   hasAccess: boolean
   onOpenAccess: () => void
 }
@@ -21,6 +22,7 @@ export function PreviewScreen({
   selectedArtwork,
   onSelectArtwork,
   onOpenSchedule,
+  onOpenAR,
   hasAccess,
   onOpenAccess,
 }: PreviewScreenProps) {
@@ -119,6 +121,16 @@ export function PreviewScreen({
             <div className="h-7 w-full rounded-t-[10px] border border-b-0 border-[#1f1b16]/10 bg-[#d5cec2]" />
             <div className="h-5 w-[104%] rounded-t-[6px] border border-b-0 border-[#1f1b16]/12 bg-[#cbc3b5]" />
           </div>
+
+          {/* View in AR trigger chip */}
+          <button
+            type="button"
+            onClick={() => onOpenAR(selectedArtwork, sizeIndex, materialId)}
+            className="focus-ring absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink/90 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-[background-color,transform] duration-150 hover:bg-ink active:scale-[0.97]"
+          >
+            <Camera className="h-3.5 w-3.5" strokeWidth={1.65} />
+            View in AR
+          </button>
 
           {/* Dimension label chip */}
           <span className="absolute right-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-ink">

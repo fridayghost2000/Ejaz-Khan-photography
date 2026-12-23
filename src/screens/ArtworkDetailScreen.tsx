@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bookmark, Check, Frame, KeyRound, MapPin, ShieldCheck } from 'lucide-react'
+import { Bookmark, Camera, Check, Frame, KeyRound, MapPin, ShieldCheck } from 'lucide-react'
 import {
   PRINT_MATERIALS,
   PRINT_SIZES,
@@ -16,6 +16,7 @@ interface ArtworkDetailScreenProps {
   onBack: () => void
   onToggleSave: () => void
   onOpenPreview: (artwork: Artwork) => void
+  onOpenAR: (artwork: Artwork, sizeIndex: number, materialId: 'metallic' | 'plexiglass') => void
   onOpenAccess: () => void
 }
 
@@ -26,13 +27,15 @@ export function ArtworkDetailScreen({
   onBack,
   onToggleSave,
   onOpenPreview,
+  onOpenAR,
   onOpenAccess,
 }: ArtworkDetailScreenProps) {
   const [sizeId, setSizeId] = useState(PRINT_SIZES[2].id)
   const [materialId, setMaterialId] = useState<'metallic' | 'plexiglass'>('metallic')
 
   const claimed = artwork.editionTotal - artwork.editionRemaining
-  const selectedSize = PRINT_SIZES.find((s) => s.id === sizeId) ?? PRINT_SIZES[2]
+  const selectedSizeIndex = Math.max(0, PRINT_SIZES.findIndex((s) => s.id === sizeId))
+  const selectedSize = PRINT_SIZES[selectedSizeIndex] ?? PRINT_SIZES[2]
 
   return (
     <div className="animate-rise space-y-5 pb-4">
@@ -164,11 +167,20 @@ export function ArtworkDetailScreen({
       <div className="flex flex-col gap-2.5 pt-1">
         <button
           type="button"
-          onClick={() => onOpenPreview(artwork)}
+          onClick={() => onOpenAR(artwork, selectedSizeIndex, materialId)}
           className="focus-ring flex h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-4 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-accent-hover active:scale-[0.98]"
         >
-          <Frame className="h-4 w-4" strokeWidth={1.6} />
-          Preview on wall
+          <Camera className="h-4 w-4" strokeWidth={1.6} />
+          View on your wall (AR)
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenPreview(artwork)}
+          className="focus-ring hairline-border flex h-11 w-full items-center justify-center gap-2 rounded-full bg-surface px-4 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-raised active:scale-[0.98]"
+        >
+          <Frame className="h-4 w-4" strokeWidth={1.5} />
+          Preview room scale
         </button>
 
         <button
