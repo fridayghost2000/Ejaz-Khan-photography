@@ -38,7 +38,7 @@ export function AccessModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="access-modal-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1f1b16]/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4 lg:absolute"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1f1b16]/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4 xl:absolute"
       onClick={onClose}
     >
       <div

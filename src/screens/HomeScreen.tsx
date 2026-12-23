@@ -29,16 +29,16 @@ export function HomeScreen({
   return (
     <div className="animate-rise space-y-6 pb-4">
       {/* Quiet top brand bar */}
-      <header className="flex items-center justify-between pt-1">
+      <header className="flex items-center justify-between gap-2 pt-1">
         <div className="min-w-0">
-          <div className="text-[16px] font-medium tracking-[0.04em] text-ink">
-            Ejaz Khan
+          <div className="truncate text-[13px] font-normal uppercase tracking-[0.12em] text-ink sm:text-[14px] sm:tracking-[0.14em]">
+            EJAZ KHAN PHOTOGRAPHY
           </div>
-          <div className="text-[11px] font-medium tracking-[0.02em] text-accent">
+          <div className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
             {STUDIO_INFO.tagline}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onOpenGallery}
@@ -66,7 +66,7 @@ export function HomeScreen({
 
       {/* Editorial mixed-tone hero headline (echoing Nicassa's calm rhythm) */}
       <section className="space-y-4">
-        <h1 className="text-[32px] font-medium leading-[1.08] tracking-[-0.025em] text-ink sm:text-[36px] lg:text-[30px]">
+        <h1 className="text-[32px] font-medium leading-[1.08] tracking-[-0.025em] text-ink sm:text-[36px] xl:text-[30px]">
           <span className="text-ink">Quiet presence </span>
           <span className="text-ink-muted">in wild places </span>
           <span className="text-ink">with Ejaz Khan</span>
@@ -171,7 +171,7 @@ export function HomeScreen({
           </button>
         </div>
 
-        <div className="no-scrollbar -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 pt-0.5 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-5 lg:scroll-px-5 lg:px-5">
+        <div className="no-scrollbar -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 pt-0.5 sm:-mx-5 sm:scroll-px-5 sm:px-5 xl:-mx-5 xl:scroll-px-5 xl:px-5">
           {COLLECTIONS.map((col) => (
             <button
               key={col.id}

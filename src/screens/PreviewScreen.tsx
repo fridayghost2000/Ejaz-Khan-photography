@@ -128,7 +128,7 @@ export function PreviewScreen({
 
         {/* Size selector + hairline slider rule */}
         <div className="mt-4 space-y-3 px-1 pb-1">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-2">
             {PRINT_SIZES.map((s, idx) => {
               const active = idx === sizeIndex
               return (
@@ -167,7 +167,7 @@ export function PreviewScreen({
           <h2 className="text-[14px] font-medium text-ink">Select artwork</h2>
           <span className="text-[12px] text-ink-muted">{selectedArtwork.title}</span>
         </div>
-        <div className="no-scrollbar -mx-4 flex scroll-px-4 gap-2.5 overflow-x-auto px-4 py-1.5 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-5 lg:scroll-px-5 lg:px-5">
+        <div className="no-scrollbar -mx-4 flex scroll-px-4 gap-2.5 overflow-x-auto px-4 py-1.5 sm:-mx-5 sm:scroll-px-5 sm:px-5 xl:-mx-5 xl:scroll-px-5 xl:px-5">
           {ARTWORKS.map((art) => {
             const active = art.id === selectedArtwork.id
             return (

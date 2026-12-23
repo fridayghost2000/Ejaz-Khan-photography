@@ -41,7 +41,7 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   body {
     background-color: var(--color-backdrop);
   }

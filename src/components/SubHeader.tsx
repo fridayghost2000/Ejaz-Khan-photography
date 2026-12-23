@@ -10,7 +10,7 @@ interface SubHeaderProps {
 
 export function SubHeader({ title, subtitle, onBack, rightAction }: SubHeaderProps) {
   return (
-    <header className="sticky top-0 z-20 -mx-4 mb-4 flex items-center justify-between bg-canvas/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-5 lg:px-5">
+    <header className="sticky top-0 z-20 -mx-4 mb-4 flex items-center justify-between bg-canvas/95 px-4 py-3 backdrop-blur-md sm:-mx-5 sm:px-5 xl:-mx-5 xl:px-5">
       <button
         type="button"
         onClick={onBack}

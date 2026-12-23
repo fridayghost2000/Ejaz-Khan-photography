@@ -89,7 +89,7 @@ export function ScheduleVisitScreen({ onBack }: ScheduleVisitScreenProps) {
           {/* Horizontal date cards */}
           <section className="space-y-2.5">
             <h2 className="text-[14px] font-medium text-ink">Choose date</h2>
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:-mx-5 lg:px-5">
+            <div className="no-scrollbar -mx-4 flex scroll-px-4 gap-2 overflow-x-auto px-4 sm:-mx-5 sm:scroll-px-5 sm:px-5 xl:-mx-5 xl:scroll-px-5 xl:px-5">
               {VISIT_DATES.map((d) => {
                 const active = d.id === selectedDate
                 return (
